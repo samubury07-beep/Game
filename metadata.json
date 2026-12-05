@@ -1,0 +1,8 @@
+{
+  "name": "Chained Chaos",
+  "description": "Competitive 3D mobile multiplayer co-op parkour game where teams of two are tethered by dynamic physics across 5 distinct panoramic worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

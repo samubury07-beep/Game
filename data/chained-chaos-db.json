@@ -1,0 +1,61 @@
+{
+  "users": {
+    "usr_d9dd72d7-e69": {
+      "id": "usr_d9dd72d7-e69",
+      "username": "Samy",
+      "avatarColor": "#F97316",
+      "level": 1,
+      "xp": 0,
+      "coins": 150,
+      "wins": 0,
+      "matchesPlayed": 0,
+      "revives": 0,
+      "bestTimes": {},
+      "unlockedCosmetics": [
+        "fox",
+        "panda",
+        "bunny",
+        "cat",
+        "penguin"
+      ],
+      "equippedSkin": {
+        "characterId": "fox",
+        "bodyColor": "#F97316"
+      },
+      "isGuest": true,
+      "token": "b08952386f2062c0a515b78ec256581d0cbca3dd5e67f3b8",
+      "createdAt": "2026-12-03T18:15:59.865Z",
+      "claimedPassTiers": []
+    },
+    "usr_3f67fc67-f73": {
+      "id": "usr_3f67fc67-f73",
+      "username": "Player_8477",
+      "avatarColor": "#F97316",
+      "level": 1,
+      "xp": 0,
+      "coins": 250,
+      "wins": 0,
+      "matchesPlayed": 0,
+      "revives": 0,
+      "bestTimes": {},
+      "unlockedCosmetics": [
+        "fox",
+        "panda",
+        "bunny",
+        "cat",
+        "penguin"
+      ],
+      "claimedPassTiers": [
+        1
+      ],
+      "equippedSkin": {
+        "characterId": "fox",
+        "bodyColor": "#F97316"
+      },
+      "isGuest": true,
+      "token": "5636e499ed52690a59bc75b70bec4168cadc2744265d6df9",
+      "createdAt": "2026-12-03T19:46:08.244Z"
+    }
+  },
+  "leaderboards": []
+}
