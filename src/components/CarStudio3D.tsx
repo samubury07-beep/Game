@@ -4,6 +4,7 @@ import {
   Camera,
   Engine,
   Scene,
+  Vector2,
   Vector3,
 } from '@babylonjs/core';
 import { BabylonCarRig, buildBabylonCarRig } from '../game/babylonCarRig.ts';
@@ -98,16 +99,22 @@ const CarStudio3DInner: React.FC<CarStudio3DProps> = ({
       const w = Math.max(1, container.clientWidth || window.innerWidth);
       const h = Math.max(1, container.clientHeight || window.innerHeight);
       const aspect = w / h;
-      if (aspect < 1.0) {
+      if (w < 640) {
+        // Portrait phone: panel is at the bottom (~38%) + info bar right above it
         camera.fovMode = Camera.FOVMODE_HORIZONTAL_FIXED;
         camera.fov = 0.72;
-        camera.radius = aspect < 0.65 ? 6.1 : 5.7;
+        camera.radius = aspect < 0.65 ? 6.2 : 5.75;
         camera.setTarget(new Vector3(0, 0.34, 0));
+        camera.targetScreenOffset = new Vector2(0, 0.52);
       } else {
+        // Landscape / Desktop: slim right customization column + info card at bottom of car area
         camera.fovMode = Camera.FOVMODE_VERTICAL_FIXED;
         camera.fov = 0.6;
-        camera.radius = aspect > 1.45 ? 5.35 : 5.65;
+        camera.radius = aspect > 1.45 ? 5.25 : 5.55;
         camera.setTarget(new Vector3(0, 0.36, 0));
+        const shiftX = aspect > 1.55 ? -0.72 : -0.54;
+        const shiftY = h <= 580 ? 0.18 : 0.14;
+        camera.targetScreenOffset = new Vector2(shiftX, shiftY);
       }
     };
     syncCameraFraming();

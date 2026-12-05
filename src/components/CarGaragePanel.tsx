@@ -414,32 +414,32 @@ const CarGridCard = React.memo(function CarGridCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`relative min-h-[86px] sm:min-h-[96px] compact-h:min-h-[72px] rounded-xl p-2 compact-h:p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+      className={`relative min-h-[68px] sm:min-h-[76px] compact-h:min-h-[62px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
         isSelected
           ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white shadow-[0_0_14px_rgba(250,204,21,0.35)]'
           : isOwned
-            ? 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+            ? 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
             : 'bg-[#051033]/85 hover:bg-[#081A52] text-slate-300 ring-1 ring-white/15'
       }`}
     >
       {isEquipped ? (
         <span
-          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-emerald-500 flex items-center justify-center shadow"
+          className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow"
           title="Equipaggiata"
         >
-          <Check className="w-3 h-3 text-white stroke-[3]" />
+          <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
         </span>
       ) : !isOwned ? (
         <span
-          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-slate-950/90 border border-amber-300/80 flex items-center justify-center shadow"
+          className="absolute top-1 right-1 w-4 h-4 rounded-md bg-slate-950/90 border border-amber-300/80 flex items-center justify-center shadow"
           title="Bloccata"
         >
-          <Lock className="w-3 h-3 text-amber-300" />
+          <Lock className="w-2.5 h-2.5 text-amber-300" />
         </span>
       ) : null}
 
       <span
-        className="self-start text-[8px] sm:text-[9px] font-display font-extrabold uppercase tracking-wide"
+        className="self-start text-[7.5px] sm:text-[8px] font-display font-extrabold uppercase tracking-wide leading-none"
         style={{ color: rarityMeta.border }}
       >
         {rarityMeta.label}
@@ -450,11 +450,11 @@ const CarGridCard = React.memo(function CarGridCard({
           modelId={model.id}
           bodyColor={model.accentColor}
           paintFinish="gloss"
-          className="w-20 h-11 sm:w-24 sm:h-12 compact-h:w-16 compact-h:h-9 object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+          className="w-16 h-9 sm:w-18 sm:h-10 compact-h:w-14 compact-h:h-8 object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
         />
       </div>
 
-      <p className="font-display text-[11px] sm:text-xs compact-h:text-[10px] font-extrabold leading-tight truncate w-full">
+      <p className="font-display text-[10px] sm:text-[10.5px] compact-h:text-[9.5px] font-extrabold leading-tight truncate w-full">
         {model.name}
       </p>
     </button>
@@ -478,40 +478,40 @@ const DriverGridCard = React.memo(function DriverGridCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`relative min-h-[86px] sm:min-h-[96px] compact-h:min-h-[72px] rounded-xl p-2 compact-h:p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+      className={`relative min-h-[68px] sm:min-h-[76px] compact-h:min-h-[62px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
         isSelected
           ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white shadow-[0_0_14px_rgba(250,204,21,0.35)]'
           : isOwned
-            ? 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+            ? 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
             : 'bg-[#051033]/85 hover:bg-[#081A52] text-slate-300 ring-1 ring-white/15'
       }`}
     >
       {isEquipped ? (
         <span
-          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-emerald-500 flex items-center justify-center shadow"
+          className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow"
           title="Equipaggiato"
         >
-          <Check className="w-3 h-3 text-white stroke-[3]" />
+          <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
         </span>
       ) : !isOwned ? (
         <span
-          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-slate-950/90 border border-amber-300/80 flex items-center justify-center shadow"
+          className="absolute top-1 right-1 w-4 h-4 rounded-md bg-slate-950/90 border border-amber-300/80 flex items-center justify-center shadow"
           title="Bloccato"
         >
-          <Lock className="w-3 h-3 text-amber-300" />
+          <Lock className="w-2.5 h-2.5 text-amber-300" />
         </span>
       ) : null}
 
-      <div className={`pt-1 flex items-center justify-center ${!isOwned ? 'opacity-55' : ''}`}>
+      <div className={`pt-0.5 flex items-center justify-center ${!isOwned ? 'opacity-55' : ''}`}>
         <DriverThumbnailImg
           characterId={animal.id}
           accentColor={animal.accentColor}
           name={animal.name}
-          className="w-12 h-12 sm:w-14 sm:h-14 compact-h:w-10 compact-h:h-10 object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+          className="w-10 h-10 sm:w-11 sm:h-11 compact-h:w-9 compact-h:h-9 object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
         />
       </div>
 
-      <p className="font-display text-[11px] sm:text-xs compact-h:text-[10px] font-extrabold leading-tight truncate w-full">
+      <p className="font-display text-[10px] sm:text-[10.5px] compact-h:text-[9.5px] font-extrabold leading-tight truncate w-full">
         {animal.name.split(' ')[0]}
       </p>
     </button>
@@ -702,86 +702,86 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
   );
 
   return (
-    <div className="h-full w-full flex flex-col bg-gradient-to-br from-[#1D4ED8] via-[#12369A] to-[#081A52] text-white overflow-hidden select-none">
-      {/* TOP BAR (NO top-right X close button) */}
-      <header className="shrink-0 pt-safe px-3 sm:px-6 pt-2 compact-h:pt-1 pb-1.5 compact-h:pb-1 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
+    <div className="relative h-full w-full flex flex-col bg-[#081A52] text-white overflow-hidden select-none">
+      {/* FULL-SCREEN 3D GARAGE STUDIO STAGE */}
+      <div className="absolute inset-0 z-0">
+        <CarStudio3D
+          carConfig={displayCarConfig}
+          skin={displaySkin}
+          previewMotion={activeCategory === 'style'}
+        />
+      </div>
+
+      {/* TOP BAR OVERLAY */}
+      <header className="relative z-20 shrink-0 pt-safe px-3 sm:px-5 pt-2 compact-h:pt-1 pb-1 flex items-center justify-between gap-2 pointer-events-none">
+        <div className="pointer-events-auto flex items-center gap-2 min-w-0">
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="game-btn game-btn-red w-10 h-10 sm:w-11 sm:h-11 compact-h:w-9 compact-h:h-8 rounded-xl flex items-center justify-center shrink-0"
+              className="game-btn game-btn-red w-9 h-9 sm:w-10 sm:h-10 compact-h:w-8 compact-h:h-8 rounded-xl flex items-center justify-center shrink-0"
               aria-label="Indietro"
             >
               <ArrowLeft className="w-5 h-5 compact-h:w-4 compact-h:h-4 stroke-[3]" />
             </button>
           )}
 
-          <div className="-skew-x-6 bg-[#06184D]/90 border-2 border-[#38BDF8] px-3 sm:px-4 compact-h:px-2.5 py-1 compact-h:py-0.5 rounded-lg shadow shrink-0">
-            <h2 className="font-display text-sm sm:text-lg compact-h:text-sm font-extrabold uppercase tracking-wider text-white">
+          <div className="-skew-x-6 bg-[#06184D]/85 border-2 border-[#38BDF8] px-3 sm:px-3.5 compact-h:px-2.5 py-0.5 sm:py-1 rounded-lg shadow shrink-0">
+            <h2 className="font-display text-sm sm:text-base compact-h:text-xs font-extrabold uppercase tracking-wider text-white">
               {title}
             </h2>
           </div>
+
+          {(saving || notice || errorMsg) && (
+            <div>
+              {errorMsg ? (
+                <div className="px-2.5 py-1 rounded-lg bg-rose-600 border-2 border-white font-display text-[10px] sm:text-[11px] font-extrabold text-white shadow-lg">
+                  {errorMsg}
+                </div>
+              ) : (
+                <div className="px-2.5 py-1 rounded-lg bg-emerald-500 border-2 border-white font-display text-[10px] sm:text-[11px] font-extrabold text-[#052e16] flex items-center gap-1 shadow-lg">
+                  <Check className="w-3 h-3 stroke-[3]" />
+                  <span>{saving ? 'Salvataggio...' : notice}</span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={resetCar}
-            className="game-btn game-btn-blue px-2.5 sm:px-3 h-9 sm:h-10 compact-h:h-8 rounded-xl font-display text-xs font-extrabold uppercase text-stroke-sm flex items-center gap-1.5"
+            className="game-btn game-btn-blue px-2.5 sm:px-3 h-8 sm:h-9 compact-h:h-8 rounded-xl font-display text-[11px] sm:text-xs font-extrabold uppercase text-stroke-sm flex items-center gap-1"
             title="Ripristina configurazione base"
           >
-            <RotateCcw className="w-4 h-4 compact-h:w-3.5 compact-h:h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Reset</span>
           </button>
 
           {coins !== undefined && (
-            <div className="game-badge-dark rounded-full px-3 h-9 sm:h-10 compact-h:h-8 flex items-center gap-1.5 font-mono-num text-xs sm:text-sm compact-h:text-xs font-extrabold">
-              <Coins className="w-4 h-4 compact-h:w-3.5 compact-h:h-3.5 text-amber-400 shrink-0" />
+            <div className="game-badge-dark rounded-full px-2.5 sm:px-3 h-8 sm:h-9 compact-h:h-8 flex items-center gap-1.5 font-mono-num text-xs font-extrabold">
+              <Coins className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>{coins}</span>
             </div>
           )}
         </div>
       </header>
 
-      {/* CLASSIC OPEN GARAGE LAYOUT:
-          - Landscape/Desktop (sm+): Left/Center 3D Car + Stats Underneath | Right Open Customization Controls (NO giant card)
-          - Narrow Portrait Android (<sm): Top 3D Car + Stats Underneath | Bottom Open Customization Controls */}
-      <div className="flex-1 min-h-0 flex flex-col sm:flex-row items-stretch gap-2 sm:gap-4 compact-h:gap-2.5 px-2.5 sm:px-6 pb-safe pb-2 sm:pb-4 compact-h:pb-1.5 overflow-hidden">
-        {/* CENTER/LEFT: 3D CAR PREVIEW + COMPACT STATS DIRECTLY UNDERNEATH */}
-        <section className="flex-1 min-w-0 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2.5 compact-h:gap-1">
-          <div className="relative flex-1 min-h-[110px] sm:min-h-[130px] [@media(min-height:620px)]:min-h-[220px] compact-h:min-h-[100px] rounded-2xl overflow-hidden">
-            <CarStudio3D
-              carConfig={displayCarConfig}
-              skin={displaySkin}
-              previewMotion={activeCategory === 'style'}
-            />
-
-            {(saving || notice || errorMsg) && (
-              <div className="pointer-events-none absolute top-2 left-2 z-20">
-                {errorMsg ? (
-                  <div className="px-2.5 py-1 rounded-lg bg-rose-600 border-2 border-white font-display text-[11px] font-extrabold text-white shadow-lg">
-                    {errorMsg}
-                  </div>
-                ) : (
-                  <div className="px-2.5 py-1 rounded-lg bg-emerald-500 border-2 border-white font-display text-[11px] font-extrabold text-[#052e16] flex items-center gap-1 shadow-lg">
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    <span>{saving ? 'Salvataggio...' : notice}</span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* COMPACT CAR INFO + 1-5 DOT STATS DIRECTLY UNDER THE 3D CAR */}
-          <div className="shrink-0 mx-auto w-full max-w-xl rounded-2xl bg-[#06133A]/90 border border-[#38BDF8]/40 px-3 sm:px-4 compact-h:px-2.5 py-2 sm:py-2.5 compact-h:py-1.5 shadow-lg">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 compact-h:pb-1 mb-1.5 compact-h:mb-1 border-b border-white/10">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="font-display text-sm sm:text-base compact-h:text-xs font-extrabold uppercase tracking-wide text-white truncate">
+      {/* OVERLAID WORKSPACE:
+          - Left/Center: Wide open draggable 3D car viewport with compact Car Info embedded at the bottom
+          - Right (or Bottom on portrait): Compact translucent customization drawer */}
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col sm:flex-row items-stretch gap-2 sm:gap-3 px-2.5 sm:px-5 pb-safe pb-2 sm:pb-3 compact-h:pb-1.5 overflow-hidden pointer-events-none">
+        {/* LEFT/CENTER: OPEN DRAGGABLE 3D VIEW + BOTTOM EMBEDDED CAR INFO */}
+        <section className="flex-1 min-w-0 min-h-0 flex flex-col justify-end pointer-events-none">
+          <div className="pointer-events-auto mx-auto w-full max-w-[440px] compact-h:max-w-[390px] rounded-2xl bg-[#06133A]/72 border border-[#38BDF8]/40 px-2.5 sm:px-3.5 py-1.5 sm:py-2 compact-h:py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.4)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1 mb-1 border-b border-white/15">
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="font-display text-xs sm:text-sm compact-h:text-xs font-extrabold uppercase tracking-wide text-white truncate">
                   {previewCarModel.name}
                 </span>
                 <span
-                  className="px-2 py-0.5 rounded-md font-display text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide shrink-0"
+                  className="px-1.5 sm:px-2 py-0.5 rounded-md font-display text-[8.5px] sm:text-[9.5px] font-extrabold uppercase tracking-wide shrink-0"
                   style={{
                     backgroundColor: rarityMeta.bg,
                     color: rarityMeta.text,
@@ -801,15 +801,15 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                   type="button"
                   disabled={saving || !onUnlockItem}
                   onClick={() => void handleBuyCandidate()}
-                  className="game-btn game-btn-yellow px-3 py-1.5 compact-h:py-1 rounded-xl font-display text-xs compact-h:text-[11px] font-extrabold uppercase text-stroke-sm flex items-center gap-1.5 disabled:opacity-60 shrink-0"
+                  className="game-btn game-btn-yellow px-2.5 py-1 rounded-lg font-display text-[11px] font-extrabold uppercase text-stroke-sm flex items-center gap-1 disabled:opacity-60 shrink-0"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                  <ShoppingBag className="w-3 h-3 shrink-0" />
                   <span>Acquista · {lockedPurchaseCandidate.price}</span>
                 </button>
               )}
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 compact-h:gap-x-3 gap-y-1 compact-h:gap-y-0.5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-0.5">
               <StatDotsCell label="Velocità" value={previewCarModel.stats.speed} dotColor="#FACC15" />
               <StatDotsCell label="Tenuta" value={previewCarModel.stats.grip} dotColor="#4ADE80" />
               <StatDotsCell label="Difficoltà" value={previewCarModel.stats.difficulty} dotColor="#FB7185" />
@@ -818,12 +818,12 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
           </div>
         </section>
 
-        {/* RIGHT SIDE: CLEAN CUSTOMIZATION TABS & GRID WITHOUT GIANT CARD CONTAINER */}
-        <aside className="h-[46%] sm:h-auto sm:w-[305px] md:w-[365px] lg:w-[430px] shrink-0 flex flex-col min-h-0">
+        {/* RIGHT SIDE: SLIM COMPACT CUSTOMIZATION PANEL OVER FULL-SCREEN 3D STAGE */}
+        <aside className="pointer-events-auto h-[38%] sm:h-full w-full sm:w-[228px] md:w-[264px] lg:w-[304px] compact-h:w-[220px] shrink-0 flex flex-col min-h-0 rounded-2xl bg-[#06133A]/62 border border-[#38BDF8]/30 p-1.5 sm:p-2 shadow-[0_4px_16px_rgba(0,0,0,0.35)]">
           {/* CATEGORY TABS */}
           <nav
             aria-label="Categorie personalizzazione Garage"
-            className="shrink-0 grid grid-cols-5 gap-1.5 pb-2 compact-h:pb-1.5"
+            className="shrink-0 grid grid-cols-5 gap-1 pb-1.5 compact-h:pb-1"
             style={{
               gridTemplateColumns: `repeat(${visibleCategories.length}, minmax(0, 1fr))`,
             }}
@@ -836,14 +836,14 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`min-h-[40px] sm:min-h-[44px] compact-h:min-h-[34px] rounded-xl px-1 py-1.5 compact-h:py-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-transform active:scale-95 whitespace-nowrap ${
+                  className={`min-h-[34px] sm:min-h-[38px] compact-h:min-h-[30px] rounded-lg px-0.5 py-1 flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-95 whitespace-nowrap ${
                     active
-                      ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-[#07153D] shadow-[0_3px_0_#B45309] ring-2 ring-white/80'
+                      ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-[#07153D] shadow-[0_2px_0_#B45309] ring-1 ring-white/80'
                       : 'bg-[#081A52]/80 hover:bg-[#102C7A] text-sky-100 border border-[#38BDF8]/30'
                   }`}
                 >
-                  <Icon className="w-4 h-4 compact-h:w-3.5 compact-h:h-3.5 shrink-0" />
-                  <span className="font-display text-[9px] min-[380px]:text-[10px] sm:text-[11px] font-extrabold uppercase leading-none">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="font-display text-[8px] sm:text-[8.5px] font-extrabold uppercase leading-none">
                     {cat.label}
                   </span>
                 </button>
@@ -852,9 +852,9 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
           </nav>
 
           {/* OPEN SCROLLABLE OPTIONS GRID */}
-          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pr-0.5 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pr-0.5 space-y-2.5">
             {activeCategory === 'car' && (
-              <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                 {CAR_MODELS.map((m) => (
                   <CarGridCard
                     key={m.id}
@@ -869,7 +869,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
             )}
 
             {activeCategory === 'driver' && (
-              <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                 {ANIMAL_CHARACTERS.map((a) => (
                   <DriverGridCard
                     key={a.id}
@@ -887,7 +887,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
               <>
                 <div>
                   <SectionHeading label="Colore Carrozzeria" />
-                  <div className="grid grid-cols-4 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                  <div className="grid grid-cols-4 sm:grid-cols-3 gap-1.5">
                     {CAR_BODY_COLORS.map((c) => {
                       const active = draft.bodyColor.toUpperCase() === c.hex.toUpperCase();
                       return (
@@ -895,24 +895,24 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={c.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, bodyColor: c.hex })}
-                          className={`relative min-h-[72px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[56px] sm:min-h-[60px] compact-h:min-h-[52px] rounded-xl p-1 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <span
-                            className="w-9 h-9 rounded-xl border-2 border-[#07153D] shadow-inner relative overflow-hidden"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border-2 border-[#07153D] shadow-inner relative overflow-hidden"
                             style={{ background: c.swatch || c.hex }}
                           >
-                            <span className="absolute inset-x-0 top-0 h-3 bg-white/25" />
+                            <span className="absolute inset-x-0 top-0 h-2.5 bg-white/25" />
                           </span>
-                          <span className="font-display text-[9px] sm:text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[8.5px] sm:text-[9px] font-extrabold leading-tight truncate w-full">
                             {c.name}
                           </span>
                         </button>
@@ -923,7 +923,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
 
                 <div>
                   <SectionHeading label="Finitura Vernice" />
-                  <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                     {CAR_PAINT_FINISHES.map((fin) => {
                       const active = draft.paintFinish === fin.id;
                       return (
@@ -931,25 +931,25 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={fin.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, paintFinish: fin.id })}
-                          className={`relative min-h-[74px] rounded-xl p-2 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[58px] sm:min-h-[62px] compact-h:min-h-[54px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <span
-                            className="w-10 h-10 rounded-xl border-2 border-[#07153D] shadow-inner"
+                            className="w-8 h-8 rounded-lg border-2 border-[#07153D] shadow-inner"
                             style={{
                               backgroundColor: draft.bodyColor,
                               backgroundImage: fin.previewCss,
                             }}
                           />
-                          <span className="font-display text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
                             {fin.name}
                           </span>
                         </button>
@@ -964,7 +964,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
               <>
                 <div>
                   <SectionHeading label="Modello Ruote" />
-                  <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                     {CAR_WHEELS.map((w) => {
                       const active = draft.wheelId === w.id;
                       return (
@@ -972,19 +972,19 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={w.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, wheelId: w.id })}
-                          className={`relative min-h-[78px] rounded-xl p-2 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[62px] sm:min-h-[66px] compact-h:min-h-[56px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <WheelPreviewSvg wheelId={w.id} rimColor={draft.rimColor} />
-                          <span className="font-display text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
                             {w.name}
                           </span>
                         </button>
@@ -995,7 +995,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
 
                 <div>
                   <SectionHeading label="Colore Cerchi" />
-                  <div className="grid grid-cols-4 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                  <div className="grid grid-cols-4 sm:grid-cols-3 gap-1.5">
                     {CAR_BODY_COLORS.map((c) => {
                       const active = draft.rimColor.toUpperCase() === c.hex.toUpperCase();
                       return (
@@ -1004,22 +1004,22 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, rimColor: c.hex })}
                           aria-label={`Colore cerchi ${c.name}`}
-                          className={`relative min-h-[68px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[54px] sm:min-h-[58px] compact-h:min-h-[50px] rounded-xl p-1 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <span
-                            className="w-8 h-8 rounded-full border-2 border-[#07153D] shadow-inner"
+                            className="w-7 h-7 rounded-full border-2 border-[#07153D] shadow-inner"
                             style={{ background: c.swatch || c.hex }}
                           />
-                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[8.5px] font-extrabold leading-tight truncate w-full">
                             {c.name.split(' ')[0]}
                           </span>
                         </button>
@@ -1034,7 +1034,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
               <>
                 <div>
                   <SectionHeading label="Alettone" />
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {CAR_SPOILERS.map((sp) => {
                       const active = draft.spoilerId === sp.id;
                       return (
@@ -1042,19 +1042,19 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={sp.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, spoilerId: sp.id })}
-                          className={`relative min-h-[76px] rounded-xl p-2 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[60px] sm:min-h-[64px] compact-h:min-h-[54px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <SpoilerPreviewSvg spoilerId={sp.id} />
-                          <span className="font-display text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
                             {sp.name}
                           </span>
                         </button>
@@ -1065,7 +1065,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
 
                 <div>
                   <SectionHeading label="Adesivi" />
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                     {CAR_DECALS.map((dc) => {
                       const active = draft.decalId === dc.id;
                       return (
@@ -1073,19 +1073,19 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={dc.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, decalId: dc.id })}
-                          className={`relative min-h-[76px] rounded-xl p-2 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[60px] sm:min-h-[64px] compact-h:min-h-[54px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <DecalPreviewSvg decalId={dc.id} />
-                          <span className="font-display text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
                             {dc.name}
                           </span>
                         </button>
@@ -1096,7 +1096,7 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
 
                 <div>
                   <SectionHeading label="Scia Turbo" />
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-2 gap-1.5">
                     {CAR_TRAILS.map((tr) => {
                       const active = draft.trailId === tr.id;
                       return (
@@ -1104,19 +1104,19 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                           key={tr.id}
                           type="button"
                           onClick={() => void autoSaveCar({ ...draft, trailId: tr.id })}
-                          className={`relative min-h-[76px] rounded-xl p-2 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
+                          className={`relative min-h-[60px] sm:min-h-[64px] compact-h:min-h-[54px] rounded-xl p-1.5 flex flex-col items-center justify-between text-center transition-all active:scale-95 ${
                             active
                               ? 'bg-sky-400/28 ring-2 ring-amber-300 text-white'
-                              : 'bg-[#081A52]/70 hover:bg-[#102C7A]/80 text-white ring-1 ring-white/15'
+                              : 'bg-[#081A52]/75 hover:bg-[#102C7A]/85 text-white ring-1 ring-white/15'
                           }`}
                         >
                           {active && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-md bg-emerald-500 flex items-center justify-center shadow">
-                              <Check className="w-3 h-3 text-white stroke-[3]" />
+                            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-md bg-emerald-500 flex items-center justify-center shadow">
+                              <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                             </span>
                           )}
                           <div
-                            className="w-9 h-9 rounded-full border-2 border-[#07153D] flex items-center justify-center shadow-lg"
+                            className="w-8 h-8 rounded-full border-2 border-[#07153D] flex items-center justify-center shadow-lg"
                             style={{
                               background:
                                 tr.id === 'rainbow'
@@ -1124,9 +1124,9 @@ const CarGaragePanelInner: React.FC<CarGaragePanelProps> = ({
                                   : `radial-gradient(circle, #FFFFFF 15%, ${tr.color} 75%)`,
                             }}
                           >
-                            <Flame className="w-4 h-4 text-[#07153D]" />
+                            <Flame className="w-3.5 h-3.5 text-[#07153D]" />
                           </div>
-                          <span className="font-display text-[10px] font-extrabold leading-tight truncate w-full">
+                          <span className="font-display text-[9px] font-extrabold leading-tight truncate w-full">
                             {tr.name}
                           </span>
                         </button>
