@@ -6,8 +6,10 @@ import {
   Download,
   Pencil,
   Play,
+  RotateCw,
   Settings,
   Shirt,
+  Smartphone,
   Trophy,
 } from 'lucide-react';
 import { BattlePassScreen } from './components/BattlePassScreen.tsx';
@@ -23,6 +25,7 @@ import {
 } from './components/ModalsAndScreens.tsx';
 import { soundEngine } from './game/audio.ts';
 import { detectRecommendedQuality } from './game/qualityDetect.ts';
+import { useLandscapeLock } from './hooks/useLandscapeLock.ts';
 import { usePWAInstall } from './hooks/usePWAInstall.ts';
 import {
   api,
@@ -79,13 +82,22 @@ function loadCachedProfile(): PlayerProfile | null {
           bodyColor: getAnimalDef(parsed.equippedSkin.characterId).accentColor,
         }
       : { ...DEFAULT_SKIN };
+    let coins = typeof parsed.coins === 'number' ? parsed.coins : 2000;
+    try {
+      if (localStorage.getItem('cc_test_coins_2000') !== '1') {
+        if (coins < 2000) coins = 2000;
+        localStorage.setItem('cc_test_coins_2000', '1');
+      }
+    } catch {
+      if (coins < 2000) coins = 2000;
+    }
     return {
       id: parsed.id,
       username: parsed.username,
       avatarColor: skin.bodyColor,
       level: typeof parsed.level === 'number' ? parsed.level : 1,
       xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
-      coins: typeof parsed.coins === 'number' ? parsed.coins : 200,
+      coins,
       wins: typeof parsed.wins === 'number' ? parsed.wins : 0,
       matchesPlayed: typeof parsed.matchesPlayed === 'number' ? parsed.matchesPlayed : 0,
       revives: typeof parsed.revives === 'number' ? parsed.revives : 0,
@@ -120,7 +132,7 @@ function createLocalGuestProfile(): PlayerProfile {
     avatarColor: DEFAULT_SKIN.bodyColor,
     level: 1,
     xp: 0,
-    coins: 200,
+    coins: 2000,
     wins: 0,
     matchesPlayed: 0,
     revives: 0,
@@ -235,6 +247,7 @@ export default function App() {
 
   const [showIOSGuide, setShowIOSGuide] = useState(false);
   const pwa = usePWAInstall();
+  const landscape = useLandscapeLock();
   const mpRef = useRef<MultiplayerClient | null>(null);
 
   const showToast = (msg: string) => {
@@ -257,12 +270,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (loadingProfile || !profile) return;
     if (screen !== 'playing') {
       soundEngine.stopCarEngine();
       soundEngine.startMenuMusic();
     }
-  }, [loadingProfile, profile?.id, screen]);
+  }, [screen]);
 
   useEffect(() => {
     if (profile) saveCachedProfile(profile);
@@ -773,7 +785,8 @@ export default function App() {
           onTrainingFinish={handleTrainingFinish}
           onReturnLobby={() => mpRef.current?.send({ type: 'return_lobby' })}
           onExitToMenu={() => {
-            soundEngine.stopMusic();
+            soundEngine.stopCarEngine();
+            soundEngine.startMenuMusic();
             if (room) mpRef.current?.send({ type: 'leave_room' });
             setTrainingConfig(null);
             setMatchInitialSnap(null);
@@ -991,6 +1004,47 @@ export default function App() {
                 className="game-btn game-btn-yellow w-full py-2.5 rounded-xl font-display font-extrabold text-sm uppercase text-stroke-sm"
               >
                 OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Mobile Landscape Default Prompt when opened in portrait */}
+      {landscape.shouldPromptRotate && (
+        <div className="fixed inset-0 z-[120] game-backdrop flex flex-col items-center justify-center p-6 text-center">
+          <div className="w-full max-w-[340px] game-panel rounded-2xl overflow-hidden">
+            <div className="game-panel-header px-4 py-2.5 flex items-center justify-center gap-2">
+              <RotateCw className="w-4 h-4 text-amber-300" />
+              <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-stroke-sm">
+                Schermo Orizzontale
+              </h3>
+            </div>
+            <div className="p-5 flex flex-col items-center gap-3.5">
+              <div className="w-16 h-16 rounded-2xl bg-[#06133A] border-2 border-[#38BDF8]/60 flex items-center justify-center shadow-[0_3px_0_#07153D]">
+                <Smartphone className="w-9 h-9 text-amber-300 rotate-90 transition-transform" />
+              </div>
+              <p className="text-sm font-bold text-sky-100 leading-snug">
+                Ruota il dispositivo in orizzontale per visualizzare correttamente piste, comandi e garage.
+              </p>
+              {landscape.canLockFullscreen && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.unlock();
+                    void landscape.enterLandscapeMode();
+                  }}
+                  className="game-btn game-btn-yellow w-full py-2.5 px-4 rounded-xl font-display font-extrabold text-sm uppercase tracking-wide text-stroke-sm flex items-center justify-center gap-2"
+                >
+                  <RotateCw className="w-4 h-4 stroke-[2.8]" />
+                  <span>Attiva Orizzontale</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={landscape.dismiss}
+                className="text-xs font-extrabold uppercase tracking-wide text-sky-300/80 hover:text-white py-1"
+              >
+                Continua comunque
               </button>
             </div>
           </div>

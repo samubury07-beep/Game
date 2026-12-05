@@ -231,6 +231,8 @@ export const GameView: React.FC<GameViewProps> = ({
   const carMaxHp = Math.max(1, Math.round(localPlayer?.carMaxHp ?? 100));
   const carHpPct = Math.max(0, Math.min(100, Math.round((carHp / carMaxHp) * 100)));
   const carKmh = Math.round(Math.abs(localPlayer?.carSpeed ?? 0) * 5.2);
+  const rawGear = localPlayer?.carGear ?? 1;
+  const carGearLabel = rawGear < 0 ? 'R' : `${Math.max(1, Math.min(5, rawGear))}ª`;
   const carRank = localPlayer?.carRank ?? 1;
   const carLap = localPlayer?.carLap ?? 1;
   const carHeldMeta = localPlayer?.carHeldItem ? CAR_POWERUP_META[localPlayer.carHeldItem] : null;
@@ -277,9 +279,12 @@ export const GameView: React.FC<GameViewProps> = ({
                   <span className="font-mono-num text-white">{carHp}</span>
                   <span className="hidden md:inline text-sky-200/70 font-mono-num">/{carMaxHp}</span>
                 </span>
-                <span className="text-sky-200 flex items-center gap-0.5 font-mono-num">
+                <span className="text-sky-200 flex items-center gap-1 font-mono-num">
                   <Gauge className="w-2.5 h-2.5 text-sky-300 shrink-0" />
-                  {carKmh} km/h
+                  <span>{carKmh} km/h</span>
+                  <span className="px-1 py-0.2 rounded bg-sky-400/20 border border-sky-300/40 text-amber-300 text-[8.5px] leading-none font-extrabold">
+                    {carGearLabel}
+                  </span>
                 </span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-black/55 border border-black/70 overflow-hidden">

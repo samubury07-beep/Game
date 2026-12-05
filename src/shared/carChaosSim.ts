@@ -53,6 +53,8 @@ interface InternalCar {
   yaw: number;
   yawVel: number;
   speed: number;
+  gear: number;
+  gearShiftTimer: number;
   steerAngle: number;
   grounded: boolean;
   onShortcut: boolean;
@@ -125,6 +127,8 @@ export interface CarKinematicsState {
   yaw: number;
   yawVel: number;
   speed: number;
+  gear?: number;
+  gearShiftTimer?: number;
   steerAngle: number;
   grounded: boolean;
   onShortcut: boolean;
@@ -184,35 +188,62 @@ export function stepCarPhysicsKinematics(
   let vLat = car.vx * rightX + car.vz * rightZ;
 
   const maxTopSpeed = isTurbo
-    ? spec.topSpeedMs + 9.2
+    ? spec.topSpeedMs + 12.5
     : isSlowed
-      ? spec.topSpeedMs * 0.54
+      ? spec.topSpeedMs * 0.56
       : spec.topSpeedMs;
   const maxRevSpeed = -spec.reverseTopSpeedMs;
+
+  // Automatic 5-speed gearbox with hysteresis & short sport-automatic shift transition
+  let gear = typeof car.gear === 'number' ? car.gear : 1;
+  let gearShiftTimer = Math.max(0, (car.gearShiftTimer ?? 0) - dt);
+  if (vFwd < -0.6) {
+    gear = -1;
+  } else {
+    if (gear < 1) gear = 1;
+    const upThresholds = [0, 0.22, 0.43, 0.65, 0.84, 2.0];
+    const hyst = spec.topSpeedMs * 0.055;
+    if (gear < 5 && vFwd > spec.topSpeedMs * upThresholds[gear] && throttle > 0.15) {
+      gear += 1;
+      gearShiftTimer = 0.065;
+    } else if (gear > 1 && vFwd < Math.max(0, spec.topSpeedMs * upThresholds[gear - 1] - hyst)) {
+      gear -= 1;
+    }
+    if (Math.abs(vFwd) < 1.2 && throttle >= -0.05) {
+      gear = 1;
+    }
+  }
+  car.gear = gear;
+  car.gearShiftTimer = gearShiftTimer;
+
+  const gearTorqueMult = [1.38, 1.18, 1.06, 0.97, 0.90];
+  const activeGearMult = gear >= 1 ? gearTorqueMult[Math.min(4, gear - 1)] : 1.05;
+  const shiftDip = gearShiftTimer > 0 ? 0.68 : 1.0;
 
   let longAccel = 0;
   if (car.grounded) {
     if (throttle > 0.06) {
-      const speedNorm = Math.max(0, Math.min(1.15, vFwd / Math.max(12, maxTopSpeed)));
-      const torqueScale = Math.max(0.08, 1.0 - 0.72 * speedNorm * speedNorm);
-      const turboBonus = isTurbo ? 13.5 : 0;
-      longAccel += (spec.engineForce * torqueScale + turboBonus) * throttle;
+      const speedNorm = Math.max(0, Math.min(1.12, vFwd / Math.max(14, maxTopSpeed)));
+      const torqueScale = Math.max(0.28, 1.0 - 0.52 * speedNorm * speedNorm);
+      const turboBonus = isTurbo ? 21.5 : 0;
+      longAccel +=
+        (spec.engineForce * activeGearMult * torqueScale * shiftDip + turboBonus) * throttle;
     } else if (throttle < -0.06) {
       if (vFwd > 0.75) {
         const brakeIntensity = Math.min(1, Math.abs(throttle));
-        longAccel -= spec.brakeForce * brakeIntensity * Math.min(1.12, 0.78 + 0.25 * surfaceGrip);
+        longAccel -= spec.brakeForce * brakeIntensity * Math.min(1.15, 0.8 + 0.25 * surfaceGrip);
       } else {
-        const revScale = Math.max(0.1, 1 - Math.abs(Math.min(0, vFwd) / maxRevSpeed));
-        longAccel += 13.8 * throttle * revScale;
+        const revScale = Math.max(0.15, 1 - Math.abs(Math.min(0, vFwd) / maxRevSpeed));
+        longAccel += 19.5 * throttle * revScale;
       }
     } else {
-      longAccel -= Math.sign(vFwd) * Math.min(Math.abs(vFwd) * 1.15, 2.8);
+      longAccel -= Math.sign(vFwd) * Math.min(Math.abs(vFwd) * 0.95, 2.4);
     }
-    longAccel -= surfaceBefore.proj.sample.slopeY * 9.5;
+    longAccel -= surfaceBefore.proj.sample.slopeY * 8.5;
   }
 
-  const aeroDrag = 0.0095 * surfaceBefore.dragMult * vFwd * Math.abs(vFwd);
-  const rollingDrag = 0.38 * surfaceBefore.dragMult * vFwd;
+  const aeroDrag = 0.0052 * surfaceBefore.dragMult * vFwd * Math.abs(vFwd);
+  const rollingDrag = 0.24 * surfaceBefore.dragMult * vFwd;
   const vFwdNext = vFwd + (longAccel - aeroDrag - rollingDrag) * dt;
 
   if (vFwd > 0.75 && throttle < -0.06 && vFwdNext < 0) {
@@ -222,7 +253,7 @@ export function stepCarPhysicsKinematics(
   }
 
   if (vFwd > maxTopSpeed) {
-    vFwd = Math.max(maxTopSpeed, vFwd - 18 * dt);
+    vFwd = Math.max(maxTopSpeed, vFwd - 20 * dt);
   } else if (vFwd < maxRevSpeed) {
     vFwd = maxRevSpeed;
   }
@@ -230,22 +261,22 @@ export function stepCarPhysicsKinematics(
     vFwd = 0;
   }
 
-  const loadTransferLong = Math.max(-1, Math.min(1, longAccel / 22));
-  const frontLoadFactor = Math.max(0.72, Math.min(1.24, 1.0 - loadTransferLong * 0.2));
-  const rearLoadFactor = Math.max(0.68, Math.min(1.24, 1.0 + loadTransferLong * 0.2));
+  const loadTransferLong = Math.max(-1, Math.min(1, longAccel / 26));
+  const frontLoadFactor = Math.max(0.75, Math.min(1.24, 1.0 - loadTransferLong * 0.18));
+  const rearLoadFactor = Math.max(0.72, Math.min(1.24, 1.0 + loadTransferLong * 0.18));
 
   const absSpeed = Math.abs(vFwd);
-  const lowSpeedRamp = Math.min(1, absSpeed / 5.4);
-  const highSpeedTighten = 1 - Math.min(0.28, Math.max(0, absSpeed - 18) * 0.015);
+  const lowSpeedRamp = Math.min(1, absSpeed / 4.8);
+  const highSpeedTighten = 1 - Math.min(0.24, Math.max(0, absSpeed - 24) * 0.011);
   const reverseSign = vFwd < -0.35 ? -1 : 1;
 
   const visualSteerTarget = -steerInput * (0.48 * highSpeedTighten + 0.06);
-  car.steerAngle += (visualSteerTarget - car.steerAngle) * Math.min(1, dt * 14);
+  car.steerAngle += (visualSteerTarget - car.steerAngle) * Math.min(1, dt * 15);
 
   if (car.grounded && absSpeed > 0.2) {
     const speedSlipPenalty = Math.max(
-      0.64,
-      1 - Math.max(0, absSpeed - 21) * (1 - Math.min(1.15, surfaceGrip) * 0.72) * 0.024,
+      0.68,
+      1 - Math.max(0, absSpeed - 28) * (1 - Math.min(1.18, surfaceGrip) * 0.75) * 0.02,
     );
     const desiredYawVel =
       -steerInput *
@@ -279,22 +310,22 @@ export function stepCarPhysicsKinematics(
     vFwd = curFwd + (vFwd - curFwd) * tractionAlign;
     vLat = curLat;
 
-    const maxLateralAccel = 19.5 * surfaceGrip * rearLoadFactor;
+    const maxLateralAccel = 26.5 * surfaceGrip * rearLoadFactor;
     const restoringForce = -vLat * spec.cornerStiffness * surfaceGrip;
     const clampedLatAccel = Math.max(-maxLateralAccel, Math.min(maxLateralAccel, restoringForce));
     vLat += clampedLatAccel * dt;
 
     const latDemand = Math.abs(vFwd * car.yawVel);
-    const gripThreshold = 15.5 * surfaceGrip;
-    if (latDemand > gripThreshold && absSpeed > 11) {
-      const excess = Math.min(1, (latDemand - gripThreshold) / 14);
+    const gripThreshold = 24.0 * surfaceGrip;
+    if (latDemand > gripThreshold && absSpeed > 15) {
+      const excess = Math.min(1, (latDemand - gripThreshold) / 16);
       vLat += Math.sign(car.yawVel) * excess * spec.oversteerBias * 6.5 * dt;
-      vFwd *= Math.max(0.92, 1 - excess * 0.22 * dt);
+      vFwd *= Math.max(0.93, 1 - excess * 0.18 * dt);
     }
 
-    const slipAngleNorm = Math.min(1, Math.abs(vLat) / Math.max(4.5, absSpeed * 0.45));
+    const slipAngleNorm = Math.min(1, Math.abs(vLat) / Math.max(5.5, absSpeed * 0.44));
     car.slipRatio += (slipAngleNorm - car.slipRatio) * Math.min(1, dt * 10);
-    car.drifting = car.slipRatio > 0.32 && absSpeed > 10;
+    car.drifting = car.slipRatio > 0.34 && absSpeed > 14;
   } else {
     car.slipRatio *= Math.pow(0.15, dt);
     car.drifting = false;
@@ -421,8 +452,8 @@ export function stepCarPhysicsKinematics(
     const dz = car.pos.z - pad.pos.z;
     if (dx * dx + dz * dz <= pad.radius * pad.radius) {
       if (car.turboTimer < 1.2) {
-        car.turboTimer = 1.45;
-        const boosted = Math.max(car.speed, spec.topSpeedMs + 5.5);
+        car.turboTimer = 1.55;
+        const boosted = Math.max(car.speed, spec.topSpeedMs + 7.5);
         car.vx = Math.sin(car.yaw) * boosted;
         car.vz = Math.cos(car.yaw) * boosted;
         car.speed = boosted;
@@ -485,6 +516,8 @@ export class CarChaosWorld {
         yaw: slot.yaw,
         yawVel: 0,
         speed: 0,
+        gear: 1,
+        gearShiftTimer: 0,
         steerAngle: 0,
         grounded: true,
         onShortcut: false,
@@ -672,6 +705,8 @@ export class CarChaosWorld {
         car.velY = 0;
         car.yawVel = 0;
         car.speed = 0;
+        car.gear = 1;
+        car.gearShiftTimer = 0;
         car.pitch = 0;
         car.roll = 0;
         car.suspPos = 0;
@@ -1170,6 +1205,7 @@ export class CarChaosWorld {
         carHp: Math.round(c.hp),
         carMaxHp: c.maxHp,
         carSpeed: Number(c.speed.toFixed(2)),
+        carGear: c.gear,
         carSteer: Number(c.steerAngle.toFixed(3)),
         carDrifting: c.drifting,
         carTurboTimer: Number(c.turboTimer.toFixed(2)),
@@ -1279,8 +1315,8 @@ export function driveCarChaosBots(
 
     const desiredYaw = Math.atan2(tx - p.pos.x, tz - p.pos.z);
     const diff = wrapAngle(desiredYaw - p.yaw);
-    const steer = Math.max(-1, Math.min(1, -diff * 1.9));
-    const speedLimitFactor = Math.abs(diff) > 0.55 ? -0.78 : -0.94 - (i % 2) * 0.03;
+    const steer = Math.max(-1, Math.min(1, -diff * 2.0));
+    const speedLimitFactor = Math.abs(diff) > 0.6 ? -0.74 : -0.97 - (i % 2) * 0.02;
 
     // Occasionally use held item cleanly
     let useItem = false;

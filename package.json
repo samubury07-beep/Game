@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "cap:sync": "npm run build && npx cap sync",
+    "cap:sync": "npm run build && npx cap sync && node scripts/patch-android-gradle.mjs --optional",
     "cap:fix-gradle": "node scripts/patch-android-gradle.mjs"
   },
   "dependencies": {

@@ -598,6 +598,8 @@ export class GameEngine {
         yaw: serverP.yaw,
         yawVel: 0,
         speed: serverP.carSpeed ?? 0,
+        gear: serverP.carGear ?? 1,
+        gearShiftTimer: 0,
         steerAngle: serverP.carSteer ?? 0,
         grounded: serverP.grounded,
         onShortcut: false,
@@ -634,6 +636,8 @@ export class GameEngine {
       yaw: serverP.yaw,
       yawVel: this.localCarPred.yawVel,
       speed: serverP.carSpeed ?? Math.hypot(serverP.vel.x, serverP.vel.z),
+      gear: serverP.carGear ?? this.localCarPred.gear ?? 1,
+      gearShiftTimer: this.localCarPred.gearShiftTimer ?? 0,
       steerAngle: serverP.carSteer ?? this.localCarPred.steerAngle,
       grounded: serverP.grounded,
       onShortcut: this.localCarPred.onShortcut,
@@ -1438,6 +1442,7 @@ export class GameEngine {
                       },
                       yaw: pred.yaw + this.predErrYaw,
                       carSpeed: Number(pred.speed.toFixed(2)),
+                      carGear: pred.gear ?? 1,
                       carSteer: Number(pred.steerAngle.toFixed(3)),
                       carDrifting: pred.drifting,
                     }
@@ -1650,12 +1655,15 @@ export class GameEngine {
             (speed > 4 && this.input.moveZ > 0.15) ||
             (speed < -4 && this.input.moveZ < -0.15) ||
             isDrifting;
+          const gear = usePred ? (this.localCarPred!.gear ?? 1) : (localPlayer.carGear ?? 1);
           soundEngine.updateCarEngine(
             speed,
             -this.input.moveZ,
             (localPlayer.carTurboTimer ?? 0) > 0,
             braking,
             (localPlayer.carDestroyedTimer ?? 0) > 0,
+            isDrifting,
+            gear,
           );
         } else {
           soundEngine.updateCarEngine(
@@ -1873,7 +1881,6 @@ export class GameEngine {
     this.engine.stopRenderLoop();
     window.removeEventListener('resize', this.handleResize);
     soundEngine.stopCarEngine();
-    soundEngine.stopMusic();
     this.clearMatch();
     for (const p of this.particlePool) {
       if (!p.mesh.isDisposed()) p.mesh.dispose();

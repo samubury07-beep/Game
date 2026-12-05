@@ -25,6 +25,7 @@ interface StoredUser extends PlayerProfile {
   salt?: string;
   token: string;
   createdAt: string;
+  testCoins2000Granted?: boolean;
 }
 
 interface DatabaseSchema {
@@ -86,6 +87,7 @@ class StorageService {
             users: parsed.users || {},
             leaderboards: Array.isArray(parsed.leaderboards) ? parsed.leaderboards : [],
           };
+          let migrated = false;
           for (const u of Object.values(this.db.users)) {
             u.unlockedCosmetics = normalizeUnlocked(u.unlockedCosmetics);
             u.claimedPassTiers = Array.isArray(u.claimedPassTiers)
@@ -94,7 +96,17 @@ class StorageService {
             u.equippedSkin = normalizeSkin(u.equippedSkin, u.unlockedCosmetics);
             u.equippedCar = normalizeCarConfig(u.equippedCar);
             u.avatarColor = u.equippedSkin.bodyColor;
+            if (!u.testCoins2000Granted) {
+              if (typeof u.coins !== 'number' || u.coins < 2000) {
+                u.coins = 2000;
+              }
+              u.testCoins2000Granted = true;
+              migrated = true;
+            }
             if (u.token) this.tokenIndex.set(u.token, u.id);
+          }
+          if (migrated) {
+            this.save();
           }
         }
       }
@@ -171,7 +183,7 @@ class StorageService {
       avatarColor: starterSkin.bodyColor,
       level: 1,
       xp: 0,
-      coins: 200,
+      coins: 2000,
       wins: 0,
       matchesPlayed: 0,
       revives: 0,
@@ -183,6 +195,7 @@ class StorageService {
       isGuest: true,
       token,
       createdAt: new Date().toISOString(),
+      testCoins2000Granted: true,
     };
 
     this.db.users[id] = user;
@@ -220,7 +233,7 @@ class StorageService {
       avatarColor: DEFAULT_SKIN.bodyColor,
       level: 1,
       xp: 0,
-      coins: 250,
+      coins: 2000,
       wins: 0,
       matchesPlayed: 0,
       revives: 0,
@@ -234,6 +247,7 @@ class StorageService {
       salt,
       token,
       createdAt: new Date().toISOString(),
+      testCoins2000Granted: true,
     };
 
     this.db.users[id] = user;
